@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Megha Elsa Shibu — Software Engineer (Angular, TypeScript)</title>
+  <meta name="description" content="Megha Elsa Shibu — Software Engineer with 2+ years experience building performant Angular apps using TypeScript, HTML, and SCSS. Portfolio, projects, and contact.">
+  <meta name="author" content="Megha Elsa Shibu">
+  <meta name="keywords" content="Angular, TypeScript, Software Engineer, Frontend, SCSS, HTML, Portfolio">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Megha Elsa Shibu — Software Engineer">
+  <meta property="og:description" content="Portfolio of a Software Engineer specializing in Angular, TypeScript, HTML & SCSS.">
+  <meta property="og:type" content="website">
+
+  <!-- Structured data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Megha Elsa Shibu",
+    "jobTitle": "Software Engineer",
+    "description": "Software Engineer with 2+ years experience in Angular, TypeScript, HTML, and SCSS.",
+    "url": "https://your-domain.com",
+    "sameAs": [
+      "https://github.com/yourusername",
+      "https://linkedin.com/in/yourusername"
+    ]
+  }
+  </script>
+
+  <!-- Performance: prefer system fonts to avoid font-loading delays -->
+  <style>
+    :root{
+      --bg: #ffffff;
+      --surface: #f7f7f8;
+      --text: #111217; /* dark gray */
+      --muted: #6b7280;
+      --accent: #0077ff; /* change this single variable to update accent color */
+      --radius: 12px;
+      --max-width: 1100px;
+      --easing: cubic-bezier(.2,.9,.2,1);
+    }
+
+    /* Reset + base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.5; -webkit-tap-highlight-color:transparent;
+    }
+
+    a{color:inherit; text-decoration:none}
+    img{display:block;max-width:100%;height:auto}
+
+    /* Layout */
+    .container{width:100%;max-width:var(--max-width);margin:0 auto;padding:2rem}
+    header{position:sticky;top:0;backdrop-filter: blur(4px);background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));border-bottom:1px solid rgba(16,24,40,0.04);z-index:40}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.75rem 1rem}
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .brand .logo{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#00b4ff);display:grid;place-items:center;color:white;font-weight:700}
+    .nav-links{display:flex;gap:1rem;align-items:center}
+    nav a{padding:.5rem .6rem;border-radius:8px;transition:all .18s var(--easing)}
+    nav a:hover{background:var(--surface);transform:translateY(-2px)}
+
+    .cta{background:var(--accent);color:#fff;padding:.55rem .85rem;border-radius:10px;font-weight:600;box-shadow:0 6px 20px rgba(3,102,214,0.12);transition:transform .18s var(--easing)}
+    .cta:hover{transform:translateY(-3px)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:2.25rem;align-items:center;padding:3rem 0}
+    .intro h1{font-size:clamp(1.6rem,2.4vw,2.4rem);margin:0 0 .5rem}
+    .tagline{color:var(--muted);margin-bottom:1rem}
+    .hero p{margin:0 0 1.25rem;color:var(--muted);max-width:56ch}
+    .skills-inline{display:flex;flex-wrap:wrap;gap:.5rem}
+    .pill{font-size:.85rem;padding:.35rem .6rem;border-radius:999px;border:1px solid rgba(16,24,40,0.06);background:transparent}
+
+    .profile-card{background:linear-gradient(180deg,var(--surface),#fff);border-radius:16px;padding:1rem;box-shadow:0 6px 30px rgba(15,23,42,0.04);display:flex;flex-direction:column;gap:.75rem;align-items:center}
+    .avatar{width:120px;height:120px;border-radius:999px;background:linear-gradient(135deg,#eef6ff,#f6fbff);display:grid;place-items:center;font-size:2.25rem;font-weight:700;color:var(--accent)}
+    .meta{font-size:.95rem;color:var(--muted)}
+
+    /* Sections */
+    section{padding:2rem 0}
+    h2{margin:0 0 1rem;font-size:1.1rem}
+    .grid{display:grid;gap:1rem}
+
+    /* About */
+    .about-grid{grid-template-columns:1fr 320px}
+    .experience{background:var(--surface);padding:1rem;border-radius:12px}
+
+    /* Projects */
+    .projects-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .card{background:#fff;border-radius:14px;padding:1rem;border:1px solid rgba(16,24,40,0.04);transition:transform .22s var(--easing),box-shadow .22s var(--easing)}
+    .card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(3,102,214,0.08)}
+    .card .thumb{height:150px;border-radius:10px;overflow:hidden;margin-bottom:.75rem;display:block;background:linear-gradient(90deg,#f4f7fb,#fcfdff);align-items:center;justify-content:center}
+    .tech{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.75rem}
+    .tech span{font-size:.75rem;padding:.25rem .4rem;border-radius:6px;border:1px solid rgba(16,24,40,0.04)}
+
+    /* Resume */
+    .resume-actions{display:flex;gap:.75rem;align-items:center}
+
+    /* Contact */
+    .contact-grid{grid-template-columns:1fr 320px}
+    form{display:flex;flex-direction:column;gap:.6rem}
+    input,textarea{padding:.6rem .75rem;border-radius:8px;border:1px solid rgba(16,24,40,0.06);font-size:1rem}
+    button[type=submit]{background:var(--accent);border:none;color:#fff;padding:.6rem .85rem;border-radius:10px;font-weight:600}
+
+    footer{padding:2rem 0;color:var(--muted);font-size:.9rem;border-top:1px solid rgba(16,24,40,0.04)}
+
+    /* Small screens */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .about-grid,.contact-grid{grid-template-columns:1fr}
+      header{position:fixed;width:100%;}
+      .container{padding:1rem}
+    }
+
+    /* Small utilities and animations */
+    .fade-up{opacity:0;transform:translateY(12px);transition:opacity .6s var(--easing),transform .6s var(--easing)}
+    .in-view{opacity:1;transform:none}
+
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden>MS</div>
+        <div>
+          <div style="font-weight:700">Megha Elsa Shibu</div>
+          <div style="font-size:.9rem;color:var(--muted)">Software Engineer</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero">
+      <div class="intro fade-up">
+        <h1>Hi — I build fast, accessible Angular apps.</h1>
+        <div class="tagline">Software Engineer • Angular & TypeScript • Frontend performance & accessibility</div>
+        <p>I craft user-friendly web applications focused on performance, maintainability, and strong developer experience. Currently building responsive Angular apps with TypeScript, SCSS, and modern frontend tooling.</p>
+        <div class="skills-inline" aria-hidden>
+          <div class="pill">Angular</div>
+          <div class="pill">TypeScript</div>
+          <div class="pill">HTML</div>
+          <div class="pill">SCSS</div>
+          <div class="pill">RxJS</div>
+          <div class="pill">NgRx / State</div>
+        </div>
+        <div style="margin-top:1rem;display:flex;gap:.6rem">
+          <a class="cta" href="#projects">View Projects</a>
+          <a href="#resume" style="padding:.55rem .85rem;border-radius:10px;border:1px solid rgba(16,24,40,0.06)">Resume</a>
+        </div>
+      </div>
+
+      <aside class="profile-card fade-up" aria-labelledby="profile-name">
+        <div class="avatar" aria-hidden>MS</div>
+        <div id="profile-name" style="font-weight:700">Megha Elsa Shibu</div>
+        <div class="meta">Software Engineer — Angular & TypeScript</div>
+        <div style="display:flex;gap:.5rem;margin-top:.5rem">
+          <a href="https://github.com/yourusername" aria-label="GitHub profile" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/yourusername" aria-label="LinkedIn profile" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="about-grid grid">
+        <div class="fade-up">
+          <h2>About Me</h2>
+          <p>I am a Software Engineer with 2+ years of hands-on experience building production Angular applications. I focus on writing maintainable TypeScript, accessible HTML, and modular SCSS. I enjoy debugging performance bottlenecks, building reusable component libraries, and improving developer workflows.</p>
+
+          <div style="margin-top:1rem">
+            <h3 style="margin-bottom:.5rem">Core Skills</h3>
+            <ul>
+              <li>Angular, Components, Lifecycle, Routing, Lazy-loading</li>
+              <li>TypeScript, RxJS, Observables, Strong typing</li>
+              <li>SCSS architecture, BEM-style components</li>
+              <li>Testing (Jasmine / Karma / Jest), CI/CD basics</li>
+              <li>Performance optimization & Accessibility (Lighthouse)</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:1rem" class="experience">
+            <h3 style="margin:0 0 .5rem">Experience Summary</h3>
+            <p style="margin:0;color:var(--muted)">2+ years building scalable Angular frontends, collaborating with backend teams, and delivering high-quality user experiences. Comfortable in agile teams and familiar with Git workflows.</p>
+          </div>
+        </div>
+
+        <aside class="fade-up">
+          <h2>Quick facts</h2>
+          <div style="background:var(--surface);padding:1rem;border-radius:12px">
+            <p style="margin:.25rem 0"><strong>Location:</strong> India</p>
+            <p style="margin:.25rem 0"><strong>Availability:</strong> Open to roles & freelance</p>
+            <p style="margin:.25rem 0"><strong>Contact:</strong> <a href="mailto:megha@example.com">megha@example.com</a></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <p style="color:var(--muted);margin-top:0">Selected projects showcasing Angular expertise, performance focus, and UX sensibility.</p>
+
+      <div class="projects-grid grid" style="margin-top:1rem">
+        <!-- Project 1 -->
+        <article class="card fade-up">
+          <a class="thumb" href="#" aria-hidden>
+            <!-- lightweight SVG placeholder to keep page fast -->
+            <svg width="100%" height="100%" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="100%" height="100%" fill="#f5f9ff"/>
+              <text x="30" y="60" font-size="28" fill="#c6d9ff" font-family="sans-serif">Project One</text>
+            </svg>
+          </a>
+          <h3 style="margin:.25rem 0">Project One — Angular Dashboard</h3>
+          <p style="margin:0;color:var(--muted)">A responsive admin dashboard with lazy-loaded modules, charts, and role-based routing.</p>
+          <div class="tech" aria-hidden>
+            <span>Angular</span><span>TypeScript</span><span>NgRx</span><span>SCSS</span>
+          </div>
+          <div style="margin-top:.75rem;display:flex;gap:.5rem">
+            <a href="#" aria-label="View project">Live</a>
+            <a href="#" aria-label="Source code">Source</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card fade-up">
+          <a class="thumb" href="#" aria-hidden>
+            <svg width="100%" height="100%" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="100%" height="100%" fill="#fff8f4"/>
+              <text x="30" y="60" font-size="28" fill="#ffd6b3" font-family="sans-serif">Project Two</text>
+            </svg>
+          </a>
+          <h3 style="margin:.25rem 0">Project Two — E-commerce PWA</h3>
+          <p style="margin:0;color:var(--muted)">A progressive web app with optimized bundle splits, service worker caching, and fast load on mobile.</p>
+          <div class="tech" aria-hidden>
+            <span>Angular</span><span>TypeScript</span><span>Service Worker</span><span>SCSS</span>
+          </div>
+          <div style="margin-top:.75rem;display:flex;gap:.5rem">
+            <a href="#">Live</a>
+            <a href="#">Source</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card fade-up">
+          <a class="thumb" href="#" aria-hidden>
+            <svg width="100%" height="100%" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="100%" height="100%" fill="#f2fff6"/>
+              <text x="30" y="60" font-size="28" fill="#b9f0d0" font-family="sans-serif">Project Three</text>
+            </svg>
+          </a>
+          <h3 style="margin:.25rem 0">Project Three — Real-time Chat</h3>
+          <p style="margin:0;color:var(--muted)">A real-time chat client with websockets and lazy loading, focusing on UX and low latency.</p>
+          <div class="tech" aria-hidden>
+            <span>Angular</span><span>WebSockets</span><span>TypeScript</span>
+          </div>
+          <div style="margin-top:.75rem;display:flex;gap:.5rem">
+            <a href="#">Live</a>
+            <a href="#">Source</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Resume -->
+    <section id="resume">
+      <h2>Resume</h2>
+      <p style="color:var(--muted)">Download a printable version of my resume.</p>
+      <div class="resume-actions" style="margin-top:1rem">
+        <!-- Replace the href with the real PDF path -->
+        <a class="cta" href="/assets/Megha-Resume.pdf" download="Megha-Resume.pdf">Download Resume (PDF)</a>
+        <a href="/assets/Megha-Resume.pdf" target="_blank" rel="noopener">Open PDF</a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p style="color:var(--muted)">Let's build something great — send a message or connect on social media.</p>
+
+      <div class="contact-grid grid" style="margin-top:1rem">
+        <div class="fade-up">
+          <!-- Example contact form. Replace ACTION with your form endpoint (Formspree, Netlify forms, or your backend). -->
+          <form id="contactForm" action="https://formspree.io/f/your-form-id" method="POST">
+            <label class="sr-only" for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required>
+
+            <label class="sr-only" for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+            <label class="sr-only" for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project" required></textarea>
+
+            <button type="submit">Send message</button>
+          </form>
+        </div>
+
+        <aside class="fade-up">
+          <h3>Find me on</h3>
+          <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:.5rem">
+            <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:megha@example.com">Email</a>
+          </div>
+
+          <div style="margin-top:1rem">
+            <h4>Location</h4>
+            <p style="margin:0;color:var(--muted)">India</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem">
+        <div>© <strong>Megha Elsa Shibu</strong> — Built with Angular expertise in mind.</div>
+        <div style="color:var(--muted)">Designed for performance & accessibility</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Simple intersection observer to add .in-view for fade-up animations
+    (function(){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting) e.target.classList.add('in-view');
+        });
+      },{threshold:0.12});
+      document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+    })();
+
+    // Smooth scroll for internal links (account for sticky header)
+    (function(){
+      const header = document.querySelector('header');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function scrollToElementWithOffset(el){
+        if(!el) return;
+        const headerHeight = header ? header.getBoundingClientRect().height : 0;
+        const rect = el.getBoundingClientRect();
+        const targetY = Math.max(0, window.scrollY + rect.top - headerHeight - 12); // 12px breathing room
+        const behavior = prefersReduced ? 'auto' : 'smooth';
+        window.scrollTo({top: targetY, behavior});
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', (e)=>{
+          const href = a.getAttribute('href');
+          if(!href || href.length<=1) return; // ignore plain '#'
+          const el = document.querySelector(href);
+          if(!el) return; // nothing to scroll to
+
+          e.preventDefault();
+          // Update the URL hash without jumping
+          if(history.pushState){
+            history.pushState(null, '', href);
+          } else {
+            location.hash = href;
+          }
+
+          scrollToElementWithOffset(el);
+        });
+      });
+    })();
+
+    // Contact form: graceful fallback and UX (Formspree example)
+    const form = document.getElementById('contactForm');
+    if(form){
+      form.addEventListener('submit', async (e)=>{
+        // Let the browser handle default submit if action is unchanged
+        const action = form.getAttribute('action') || '';
+        if(action.includes('formspree.io')){
+          e.preventDefault();
+          const data = new FormData(form);
+          const resp = await fetch(action, {method:'POST',body:data,headers:{'Accept':'application/json'}}).catch(()=>null);
+          if(resp && resp.ok){
+            alert('Thanks — message sent!');
+            form.reset();
+          } else {
+            alert('There was an issue sending the message. You can email me at megha@example.com');
+          }
+        }
+      });
+    }
+
+    // Accessibility: reduce motion if user prefers it
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(mq.matches){
+      document.documentElement.style.scrollBehavior = 'auto';
+      document.querySelectorAll('.fade-up').forEach(el=>el.style.transition='none');
+    }
+  </script>
+
+  <!--
+    How to use / customize:
+    - Replace all "yourusername" / "megha@example.com" placeholders with real links & email.
+    - Put your actual resume PDF at /assets/Megha-Resume.pdf or change the href.
+    - Replace project placeholders with screenshots (use compressed images, and add loading="lazy").
+    - If you host the contact form with Formspree, replace the action URL with your Formspree form ID.
+    - To change accent color, edit --accent at :root.
+    - This is a static HTML starter — to turn into an Angular site, extract components and SCSS modules.
+  -->
+</body>
+</html>
